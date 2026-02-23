@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>المحامية أم حسين | منصة الموكلين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #b59410; /* لون ذهبي قانوني */
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-dark: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #f1f5f9;
+            margin: 0; padding-bottom: 80px;
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-tab {
+            transition: 0.3s;
+            opacity: 0.5;
+        }
+        .nav-tab.active {
+            opacity: 1;
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .section-view { display: none; }
+        .section-view.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .law-card {
+            border-right: 4px solid var(--accent);
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="p-6 text-center">
+        <div class="w-20 h-20 bg-slate-800 rounded-full mx-auto mb-3 flex items-center justify-center border-2 border-amber-500 shadow-xl">
+            <i class="fas fa-scale-balanced text-3xl text-amber-500"></i>
+        </div>
+        <h1 class="text-2xl font-black text-white">المحامية أم حسين</h1>
+        <p class="text-amber-200 text-sm opacity-80">العدالة هي غايتنا</p>
+    </header>
+
+    <main class="max-w-md mx-auto p-4">
+        
+        <!-- قسم الرئيسية: أخبار وتثقيف -->
+        <div id="home" class="section-view active">
+            <div class="glass-card p-5 mb-6">
+                <h2 class="text-lg font-black mb-3"><i class="fas fa-lightbulb text-amber-600 ml-2"></i>معلومة قانونية اليوم</h2>
+                <p class="text-sm leading-relaxed text-gray-700">
+                    هل تعلم أن القانون العراقي يمنح الموظف حق التظلم من القرار الإداري خلال 30 يوماً من تاريخ التبلغ به؟ تأخيرك قد يضيع حقك!
+                </p>
+            </div>
+
+            <h3 class="font-black mb-3 text-white">آخر المقالات القانونية</h3>
+            <div class="space-y-4">
+                <div class="glass-card p-4">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400" class="w-full h-32 object-cover rounded-xl mb-3">
+                    <h4 class="font-bold">حقوق الزوجة في قانون الأحوال الشخصية</h4>
+                    <p class="text-xs text-gray-500 mt-2">شرح مفصل للمواد القانونية التي تضمن حقوق المرأة عند الطلاق أو الوفاة...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الموكلين: تسجيل ورفع مستمسكات -->
+        <div id="clients" class="section-view">
+            <div class="glass-card p-6">
+                <h2 class="text-xl font-black mb-6 text-center">تسجيل موكل جديد</h2>
+                <div class="space-y-4">
+                    <input type="text" id="clientName" placeholder="الاسم الكامل" class="w-full p-4 rounded-xl border-none bg-slate-100 focus:ring-2 focus:ring-amber-500">
+                    <input type="tel" id="clientPhone" placeholder="رقم الهاتف" class="w-full p-4 rounded-xl border-none bg-slate-100">
+                    <textarea id="caseSubject" placeholder="موضوع القضية (مختصر)" class="w-full p-4 rounded-xl border-none bg-slate-100 h-24"></textarea>
+                    
+                    <div class="border-2 border-dashed border-gray-300 p-4 rounded-xl text-center">
+                        <i class="fas fa-id-card text-3xl text-gray-400 mb-2"></i>
+                        <p class="text-xs text-gray-500 mb-2">ارفع صورة المستمسكات (البطاقة الموحدة)</p>
+                        <input type="file" id="clientFile" class="hidden" accept="image/*">
+                        <button onclick="document.getElementById('clientFile').click()" class="bg-slate-200 px-4 py-2 rounded-lg text-xs font-bold">اختر صورة</button>
+                    </div>
+
+                    <button id="saveBtn" onclick="submitClientData()" class="w-full bg-amber-600 text-white p-4 rounded-xl font-black shadow-lg shadow-amber-600/30">إرسال البيانات للمكتب</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم تتبع القضية -->
+        <div id="track" class="section-view">
+            <div class="glass-card p-6">
+                <h2 class="text-xl font-black mb-4">تتبع قضيتك</h2>
+                <div class="flex gap-2 mb-6">
+                    <input type="text" id="trackId" placeholder="أدخل رقم الهاتف المسجل" class="flex-1 p-3 rounded-lg border-none bg-slate-100">
+                    <button onclick="trackCase()" class="bg-slate-800 text-white px-4 rounded-lg"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div id="trackResult" class="hidden">
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <div class="text-xs text-amber-600 font-bold mb-1">حالة القضية الحالية:</div>
+                        <div class="text-lg font-black text-slate-800" id="statusText">بانتظار المرافعة القادمة</div>
+                        <div class="mt-3 pt-3 border-t border-amber-100 text-sm text-gray-600">
+                            <strong>ملاحظة المكتب:</strong> تم تقديم اللوائح التمييزية وبانتظار قرار المحكمة الموقرة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم أرشيف القوانين -->
+        <div id="laws" class="section-view">
+            <h2 class="text-xl font-black text-white mb-4">أرشيف القوانين العراقية</h2>
+            <div class="space-y-3">
+                <div class="law-card">
+                    <h4 class="font-bold text-slate-800">قانون العقوبات العراقي رقم 111 لسنة 1969</h4>
+                    <p class="text-xs text-gray-500">معدل وشامل لكافة المواد القانونية الخاصة بالجرائم والجنح.</p>
+                    <button class="mt-2 text-amber-600 text-xs font-bold">تصفح المواد <i class="fas fa-arrow-left"></i></button>
+                </div>
+                <div class="law-card">
+                    <h4 class="font-bold text-slate-800">قانون الأحوال الشخصية رقم 188 لسنة 1959</h4>
+                    <p class="text-xs text-gray-500">يتضمن أحكام الزواج والطلاق والميراث والوصية.</p>
+                    <button class="mt-2 text-amber-600 text-xs font-bold">تصفح المواد <i class="fas fa-arrow-left"></i></button>
+                </div>
+                <div class="law-card">
+                    <h4 class="font-bold text-slate-800">قانون المرافعات المدنية</h4>
+                    <p class="text-xs text-gray-500">القواعد الإجرائية للمحاكم المدنية في العراق.</p>
+                    <button class="mt-2 text-amber-600 text-xs font-bold">تصفح المواد <i class="fas fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- البار السفلي -->
+    <nav class="fixed bottom-0 left-0 right-0 h-20 bg-white/90 backdrop-blur-md border-t border-gray-100 flex justify-around items-center z-50">
+        <div class="nav-tab active" onclick="switchTab('home', this)"><i class="fas fa-home text-xl block text-center"></i><span class="text-[10px]">الرئيسية</span></div>
+        <div class="nav-tab" onclick="switchTab('clients', this)"><i class="fas fa-user-plus text-xl block text-center"></i><span class="text-[10px]">تسجيل موكل</span></div>
+        <div class="nav-tab" onclick="switchTab('track', this)"><i class="fas fa-briefcase text-xl block text-center"></i><span class="text-[10px]">تتبع القضية</span></div>
+        <div class="nav-tab" onclick="switchTab('laws', this)"><i class="fas fa-book-scale text-xl block text-center"></i><span class="text-[10px]">أرشيف القوانين</span></div>
+    </nav>
+
+    <!-- Firebase Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA262s_QVEBEuGmht94eXO1wEDNkBPojCE",
+            authDomain: "green-db03c.firebaseapp.com",
+            projectId: "green-db03c",
+            storageBucket: "green-db03c.firebasestorage.app",
+            messagingSenderId: "205487738976",
+            appId: "1:205487738976:web:d58ec5c46144a0a875b305"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // تسجيل دخول مجهول لتمكين الكتابة في Firestore
+        signInAnonymously(auth).catch(err => console.error("Auth Error:", err));
+
+        // تبديل التبويبات
+        window.switchTab = (tabId, el) => {
+            document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        };
+
+        // رفع البيانات
+        window.submitClientData = async () => {
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const subject = document.getElementById('caseSubject').value;
+            const fileInput = document.getElementById('clientFile');
+            const btn = document.getElementById('saveBtn');
+
+            if (!name || !phone) {
+                alert("يرجى إدخال الاسم ورقم الهاتف على الأقل");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "جاري إرسال البيانات...";
+
+            let fileBase64 = "";
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                fileBase64 = await new Promise(resolve => {
+                    reader.onload = e => resolve(e.target.result);
+                    reader.readAsDataURL(fileInput.files[0]);
+                });
+            }
+
+            try {
+                await addDoc(collection(db, "lawyer_clients"), {
+                    name,
+                    phone,
+                    subject,
+                    documentImage: fileBase64,
+                    status: "قيد المراجعة الأولية",
+                    lawyerNote: "تم استلام الطلب وبانتظار تحديد موعد مقابلة",
+                    createdAt: serverTimestamp()
+                });
+                
+                alert("تم إرسال بياناتك بنجاح سيادة الموكل. سيقوم مكتب المحامية أم حسين بالتواصل معك قريباً.");
+                document.getElementById('clientName').value = "";
+                document.getElementById('clientPhone').value = "";
+                document.getElementById('caseSubject').value = "";
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert("حدث خطأ أثناء الإرسال. يرجى المحاولة لاحقاً.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "إرسال البيانات للمكتب";
+            }
+        };
+
+        // تتبع القضية
+        window.trackCase = async () => {
+            const phone = document.getElementById('trackId').value;
+            const resultBox = document.getElementById('trackResult');
+            const statusLabel = document.getElementById('statusText');
+
+            if (!phone) return;
+
+            const q = query(collection(db, "lawyer_clients"), where("phone", "==", phone));
+            const querySnapshot = await getDocs(q);
+
+            if (querySnapshot.empty) {
+                alert("لم يتم العثور على أي قضية مرتبطة بهذا الرقم.");
+                resultBox.classList.add('hidden');
+            } else {
+                const data = querySnapshot.docs[0].data();
+                statusLabel.innerText = data.status;
+                resultBox.classList.remove('hidden');
+            }
+        };
+    </script>
+</body>
+</html>
